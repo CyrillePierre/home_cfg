@@ -6,7 +6,7 @@
 
   "providers": {
     "inrae-argo": {
-      // "name": "INRAE ARGO",
+      "name": "INRAE ARGO",
       "package": "aisdk:@ai-sdk/openai-compatible",
       "settings": {
         "baseURL": "https://chatbot.argo.inrae.fr/api",
@@ -14,27 +14,170 @@
       },
       "models": {
         "chat-gpt-oss-120b": {
-          "name": "GPT OSS 120b",
+          "name": "ARGO - GPT OSS 120b",
           "limit": {
             "context": 131072
           }
         },
         "assistant-inrae-expert": {
-          "name": "Assistant INRAE large",
+          "name": "ARGO - Assistant INRAE large",
           "limit": {
             "context": 131072
           }
         },
         "chat-gpt-oss-20b": {
-          "name": "GPT OSS 20b",
+          "name": "ARGO - GPT OSS 20b",
           "limit": {
             "context": 20480
           }
         },
         "assistant-inrae": {
-          "name": "Assistant INRAE small",
+          "name": "ARGO - Assistant INRAE small",
           "limit": {
             "context": 20480
+          }
+        },
+        "gemma-4-31b-it": {
+          "name": "ARGO - Gemma 4 31B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "qwen-3-8-27b": {
+          "name": "ARGO - Qwen 3.8 27B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
+        }
+      }
+    },
+
+    "albert": {
+      "name": "Albert (DINUM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://albert.api.etalab.gouv.fr/v1",
+        "apiKey": "{file:~/.secrets/albert_api_key}"
+      },
+      "models": {
+        "deepseek-v4-flash-0731": {
+          "name": "Albert - DeepSeek V4 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "gemma-4-31b-it": {
+          "name": "Albert - Gemma 4 31B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "gpt-oss-120b": {
+          "name": "Albert - GPT OSS 120B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "ministral-3-8b-instruct-2512": {
+          "name": "Albert - Ministral 3 8B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "mistral-small-3-2-24b-instruct-2506": {
+          "name": "Albert - Mistral Small 3.2 24B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 128000
+          }
+        },
+        "qwen3-coder-30b-a3b-instruct": {
+          "name": "Albert - Qwen3 Coder 30B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144
           }
         }
       }
@@ -43,14 +186,14 @@
     "opencode": {
       "models": {
         "glm-5.3-flash-free": {
-          "name": "GLM 5.3 Flash Free",
+          "name": "Opencode - GLM 5.3 Flash Free",
           "limit": {
             "context": 200000,
             "output": 32000
           }
         },
         "deepseek-v4.1-flash-free": {
-          "name": "DeepSeek V4.1 Flash Free",
+          "name": "Opencode - DeepSeek V4.1 Flash Free",
           "limit": {
             "context": 200000,
             "output": 32000
@@ -69,7 +212,7 @@
       },
       "models": {
         "qwen3.8-flash-next-iq3_s": {
-          "name": "Qwen3.8-Flash-Next iQ3",
+          "name": "Agrotwin - Qwen3.8-Flash-Next iQ3",
           "type": "chat",
           "capabilities": {
             "tools": true,
