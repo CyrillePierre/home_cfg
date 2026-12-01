@@ -148,37 +148,6 @@
           "limit": {
             "context": 262144
           }
-        },
-        "mistral-small-3-2-24b-instruct-2506": {
-          "name": "Albert - Mistral Small 3.2 24B",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 128000
-          }
-        },
-        "qwen3-coder-30b-a3b-instruct": {
-          "name": "Albert - Qwen3 Coder 30B",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144
-          }
         }
       }
     },
