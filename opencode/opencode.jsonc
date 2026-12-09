@@ -75,6 +75,29 @@
           "limit": {
             "context": 262144
           }
+        },
+        "qwen-4-35B-a3b": {
+          "name": "ARGO - Qwen 4 35B A3B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
         }
       }
     },
