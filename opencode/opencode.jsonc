@@ -14,31 +14,31 @@
       },
       "models": {
         "chat-gpt-oss-120b": {
-          "name": "ARGO - GPT OSS 120b",
+          "name": "GPT OSS 120b",
           "limit": {
             "context": 131072
           }
         },
         "assistant-inrae-expert": {
-          "name": "ARGO - Assistant INRAE large",
+          "name": "Assistant INRAE large",
           "limit": {
             "context": 131072
           }
         },
         "chat-gpt-oss-20b": {
-          "name": "ARGO - GPT OSS 20b",
+          "name": "GPT OSS 20b",
           "limit": {
             "context": 20480
           }
         },
         "assistant-inrae": {
-          "name": "ARGO - Assistant INRAE small",
+          "name": "Assistant INRAE small",
           "limit": {
             "context": 20480
           }
         },
         "gemma-4-31b-it": {
-          "name": "ARGO - Gemma 4 31B",
+          "name": "Gemma 4 31B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -54,7 +54,7 @@
           }
         },
         "qwen-3-8-27b": {
-          "name": "ARGO - Qwen 3.8 27B",
+          "name": "Qwen 3.8 27B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -77,7 +77,7 @@
           }
         },
         "qwen-4-35B-a3b": {
-          "name": "ARGO - Qwen 4 35B A3B",
+          "name": "Qwen 4 35B A3B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -111,7 +111,7 @@
       },
       "models": {
         "deepseek-v4-flash-0731": {
-          "name": "Albert - DeepSeek V4 Flash",
+          "name": "DeepSeek V4 Flash",
           "capabilities": {
             "tools": true,
             "input": [
@@ -126,7 +126,7 @@
           }
         },
         "gemma-4-31b-it": {
-          "name": "Albert - Gemma 4 31B",
+          "name": "Gemma 4 31B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -142,7 +142,7 @@
           }
         },
         "gpt-oss-120b": {
-          "name": "Albert - GPT OSS 120B",
+          "name": "GPT OSS 120B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -157,7 +157,7 @@
           }
         },
         "ministral-3-8b-instruct-2512": {
-          "name": "Albert - Ministral 3 8B",
+          "name": "Ministral 3 8B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -175,25 +175,6 @@
       }
     },
 
-    "opencode": {
-      "models": {
-        "glm-5.3-flash-free": {
-          "name": "Opencode - GLM 5.3 Flash Free",
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        },
-        "deepseek-v4.1-flash-free": {
-          "name": "Opencode - DeepSeek V4.1 Flash Free",
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        }
-      }
-    },
-
     "agrotwin": {
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "Agrotwin",
@@ -204,7 +185,7 @@
       },
       "models": {
         "qwen3.8-flash-next-iq3_s": {
-          "name": "Agrotwin - Qwen3.8-Flash-Next iQ3",
+          "name": "Qwen3.8-Flash-Next iQ3",
           "type": "chat",
           "capabilities": {
             "tools": true,
@@ -258,7 +239,7 @@
           }
         },
         "qwen4-35b-a3b-ud-iq4_xs": {
-          "name": "AgroTwin - Qwen4-35B-A3B UD-IQ4_XS",
+          "name": "Qwen4-35B-A3B UD-IQ4_XS",
           "type": "chat",
           "capabilities": {
             "tools": true,
@@ -322,7 +303,7 @@
       },
       "models": {
         "qwen3-8-27b": {
-          "name": "SSPCloud - Qwen 3.8 27B",
+          "name": "Qwen 3.8 27B",
           "capabilities": {
             "tools": true,
             "input": [
@@ -345,7 +326,7 @@
           }
         },
         "gemma4-26b-moe": {
-          "name": "SSPCloud - Gemma 4 26B MoE",
+          "name": "Gemma 4 26B MoE",
           "capabilities": {
             "tools": true,
             "input": [
@@ -361,7 +342,7 @@
           }
         },
         "qwen4-35b-moe": {
-          "name": "SSPCloud - Qwen 4 35B MoE",
+          "name": "Qwen 4 35B MoE",
           "capabilities": {
             "tools": true,
             "input": [
@@ -384,7 +365,7 @@
           }
         },
         "inkling2-mini": {
-          "name": "SSPCloud - Inkling 2 Mini",
+          "name": "Inkling 2 Mini",
           "capabilities": {
             "tools": true,
             "input": [
