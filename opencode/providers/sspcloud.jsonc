@@ -1,0 +1,103 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // SSPCloud provider (llm.lab.sspcloud.fr), loaded by the
+  // plugins/provider-loader plugin.
+  "providers": {
+    "sspcloud": {
+      "name": "SSPCloud",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://llm.lab.sspcloud.fr/api/v1",
+        "apiKey": "{file:~/.secrets/sspcloud_api_key}"
+      },
+      "models": {
+        "qwen3-8-27b": {
+          "name": "Qwen 3.8 27B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "gemma4-26b-moe": {
+          "name": "Gemma 4 26B MoE",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "qwen4-35b-moe": {
+          "name": "Qwen 4 35B MoE",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "inkling2-mini": {
+          "name": "Inkling 2 Mini",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 32768
+          }
+        }
+      }
+    }
+  }
+}

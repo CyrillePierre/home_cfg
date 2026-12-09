@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Albert (DINUM) provider, loaded by the plugins/provider-loader plugin.
+  "providers": {
+    "albert": {
+      "name": "Albert (DINUM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://albert.api.etalab.gouv.fr/v1",
+        "apiKey": "{file:~/.secrets/albert_api_key}"
+      },
+      "models": {
+        "deepseek-v4-flash-0731": {
+          "name": "DeepSeek V4 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "gemma-4-31b-it": {
+          "name": "Gemma 4 31B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "gpt-oss-120b": {
+          "name": "GPT OSS 120B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "ministral-3-8b-instruct-2512": {
+          "name": "Ministral 3 8B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144
+          }
+        }
+      }
+    }
+  }
+}

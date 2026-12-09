@@ -1,0 +1,104 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // INRAE ARGO provider (chatbot.argo.inrae.fr), loaded by the
+  // plugins/provider-loader plugin. One file per provider in this directory.
+  "providers": {
+    "inrae-argo": {
+      "name": "INRAE ARGO",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "https://chatbot.argo.inrae.fr/api",
+        "apiKey": "{file:~/.secrets/inrae_argo_api_key}"
+      },
+      "models": {
+        "chat-gpt-oss-120b": {
+          "name": "GPT OSS 120b",
+          "limit": {
+            "context": 131072
+          }
+        },
+        "assistant-inrae-expert": {
+          "name": "Assistant INRAE large",
+          "limit": {
+            "context": 131072
+          }
+        },
+        "chat-gpt-oss-20b": {
+          "name": "GPT OSS 20b",
+          "limit": {
+            "context": 20480
+          }
+        },
+        "assistant-inrae": {
+          "name": "Assistant INRAE small",
+          "limit": {
+            "context": 20480
+          }
+        },
+        "gemma-4-31b-it": {
+          "name": "Gemma 4 31B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "qwen-3-8-27b": {
+          "name": "Qwen 3.8 27B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
+        },
+        "qwen-4-35B-a3b": {
+          "name": "Qwen 4 35B A3B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144
+          }
+        }
+      }
+    }
+  }
+}
