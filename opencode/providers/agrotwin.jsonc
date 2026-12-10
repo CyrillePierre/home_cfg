@@ -27,16 +27,30 @@
             ],
             "reasoning": {
               "supported": true,
+              // Levels supported by the Qwen3.8-Flash-Next model card:
+              // xhigh (default), medium, low.
               "effort": [
                 "low",
                 "medium",
-                "high"
+                "xhigh"
               ],
               "toggle": true
             }
           },
           "compatibility": {
             "reasoningField": "reasoning_content"
+          },
+          // Sampling parameters recommended by the Qwen3.8-Flash-Next model
+          // card for thinking mode (the default), merged into every request.
+          // llama.cpp defaults differ from the card, so pinning them here
+          // avoids language mixing and dropped words.
+          "body": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0
           },
           "variants": [
             {
@@ -49,9 +63,18 @@
               }
             },
             {
+              // Non-thinking mode: card values, except presence_penalty (the
+              // card suggests 1.5 but warns it can cause language mixing,
+              // which is what we are fixing here), so it stays at 0.0.
               "id": "none",
               "body": {
-                "reasoning_effort": "none"
+                "reasoning_effort": "none",
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 0.0,
+                "repetition_penalty": 1.0
               }
             },
             {
@@ -80,16 +103,31 @@
             ],
             "reasoning": {
               "supported": true,
+              // Levels supported by the Qwen4-35B-A3B model card: xhigh,
+              // high (default), low, off ("off" is covered by the "none"
+              // variant added by the reasoning toggle).
               "effort": [
                 "low",
-                "medium",
-                "high"
+                "high",
+                "xhigh"
               ],
               "toggle": true
             }
           },
           "compatibility": {
             "reasoningField": "reasoning_content"
+          },
+          // Sampling parameters recommended by the Qwen4-35B-A3B model card
+          // for thinking mode (the default), merged into every request.
+          // llama.cpp defaults differ from the card, so pinning them here
+          // avoids language mixing and dropped words.
+          "body": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0
           },
           "variants": [
             {
@@ -102,9 +140,18 @@
               }
             },
             {
+              // Non-thinking mode: card values, except presence_penalty (the
+              // card suggests 1.5 but warns it can cause language mixing,
+              // which is what we are fixing here), so it stays at 0.0.
               "id": "none",
               "body": {
-                "reasoning_effort": "none"
+                "reasoning_effort": "none",
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 0.0,
+                "repetition_penalty": 1.0
               }
             },
             {

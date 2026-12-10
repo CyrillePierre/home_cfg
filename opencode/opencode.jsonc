@@ -7,8 +7,6 @@
     "./plugins/provider-loader"
   ],
 
-  "model": "inrae-argo/chat-gpt-oss-120b",
-
   "permissions": [
     // MCP tools are off unless an agent allows them (see agents.search).
     { "action": "thunderbird_*", "resource": "*", "effect": "deny" },
