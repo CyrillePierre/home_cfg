@@ -14,7 +14,7 @@
       },
       "models": {
         "qwen3.8-flash-next-iq3_s": {
-          "name": "Qwen3.8-Flash-Next iQ3",
+          "name": "Qwen 3.8 Flash Next IQ3_S",
           "type": "chat",
           "capabilities": {
             "tools": true,
@@ -91,7 +91,7 @@
           }
         },
         "qwen4-35b-a3b-ud-iq4_xs": {
-          "name": "Qwen4-35B-A3B UD-IQ4_XS",
+          "name": "Qwen 4 35B A3B UD-IQ4_XS",
           "type": "chat",
           "capabilities": {
             "tools": true,
