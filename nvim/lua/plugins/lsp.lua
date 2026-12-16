@@ -62,6 +62,16 @@ return {
       },
       fuzzy = { implementation = "prefer_rust_with_warning" },
       signature = { enabled = true },
+      cmdline = {
+        completion = {
+          menu = { auto_show = true },
+        },
+        keymap = {
+          ["<Tab>"] = { "accept" },
+          ["<Up>"] = { "select_prev", "fallback" },
+          ["<Down>"] = { "select_next", "fallback" },
+        },
+      },
 
     },
     opts_extend = { "sources.default" },
