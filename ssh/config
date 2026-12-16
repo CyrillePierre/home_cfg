@@ -28,6 +28,11 @@ Host unitree
 Host POM4x4 POMbasic Adap2e01 Adap2e02 Ceol ceol pom4x4 pombasic adap2e01 adap2e02 robufast Robufast 192.168.42.* 192.168.13.1 192.168.0.10
     ForwardX11 yes
 
+Host 192.168.100.1 alpo
+    User root
+    IdentityFile ~/.ssh/alpo
+    Hostname 192.168.100.1
+
 Host oldpc
     User     cyrille
     Hostname CLT-APT21032P.local
