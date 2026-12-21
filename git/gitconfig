@@ -47,7 +47,7 @@
 
 [delta]
   navigate = true
-  features = decorations
+  features = compact
 
 [delta "interactive"]
   keep-plus-minus-markers = false
@@ -59,6 +59,36 @@
   hunk-header-decoration-style = blue box
   hunk-header-file-style = red
   hunk-header-style = file line-number syntax
+
+[delta "compact"]
+  commit-decoration-style = omit
+  commit-style = yellow ul
+  file-style = omit
+  hunk-header-decoration-style = omit
+  hunk-header-file-style = white bold ul
+  hunk-header-line-number-style = white bold
+  hunk-header-style = file line-number syntax
+  hunk-label = ""
+  syntax-theme = base16
+
+[delta "dark"]
+  dark = true
+  features = compact
+  syntax-theme = kanagawa
+  ; syntax-theme = base16
+  minus-style = syntax "#54000e"
+  minus-emph-style = syntax bold "#820016"
+  plus-style = syntax "#00401c"
+  plus-emph-style = syntax bold "#007834"
+
+[delta "light"]
+  dark = false
+  features = compact
+  syntax-theme = base16
+  minus-style = syntax "#ffb5a7"
+  minus-emph-style = syntax bold "#ff866d"
+  plus-style = syntax "#b1efa1"
+  plus-emph-style = syntax bold "#61df41"
 
 [include]
   path = ~/.config/local_gitconfig
