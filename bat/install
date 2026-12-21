@@ -1,0 +1,14 @@
+#!/bin/bash
+cd "$(dirname "${BASH_SOURCE[0]}")"
+source ../common.sh
+
+install_config themes .config/bat/themes
+
+if [[ ! "$CONFIG_ONLY" ]] && [[ "$INSTALL_WITH_SUDO" ]] ; then
+  if ! command -v bat >/dev/null ; then
+    sudo apt-get install -y bat
+    if ! command -v bat >/dev/null ; then
+      sudo ln -sfr /usr/bin/batcat /usr/local/bin/bat
+    fi
+  fi
+fi

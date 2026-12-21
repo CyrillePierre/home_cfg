@@ -24,12 +24,5 @@ if [[ ! "$CONFIG_ONLY" ]] ; then
     if ! command -v socat >/dev/null ; then
       sudo apt-get install -y socat
     fi
-
-    if ! command -v bat >/dev/null ; then
-      sudo apt-get install -y bat
-      if ! command -v bat >/dev/null ; then
-        sudo ln -sfr /usr/bin/batcat /usr/local/bin/bat
-      fi
-    fi
   fi
 fi
