@@ -9,6 +9,7 @@ git:
     showGraph: always
     showWholeGraph: true
   diffRenderers:
-    - colorArg: always
-      command: delta --paging=never
+    - command: delta --{{colorScheme}} --paging=never
+  #   - colorArg: always
+  #     command: delta --paging=never
   autoForwardBranches: allBranches

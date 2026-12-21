@@ -76,6 +76,7 @@
 [gpg]
   format = ssh
 
-# vim:ft=gitconfig:wrap
 [credential]
 	helper = cache
+
+# vim:ft=gitconfig:wrap
