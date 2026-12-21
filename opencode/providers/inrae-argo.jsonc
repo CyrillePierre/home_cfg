@@ -52,98 +52,6 @@
             "context": 262144
           }
         },
-        "qwen-3-8-27b": {
-          "name": "Qwen 3.8 27B",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              // Levels from the Qwen3.8-27B model card, verified against
-              // the ARGO server (LiteLLM -> vLLM): it accepts xhigh
-              // (default), medium and low, and rejects minimal/max with
-              // 400. The effort levels really change the reasoning budget
-              // (tested: ~370 vs ~3000 reasoning tokens on the same
-              // prompt). They are also declared as explicit variants below
-              // because the provider-loader plugin path does not build
-              // variants from capabilities.reasoning.
-              "effort": [
-                "low",
-                "medium",
-                "xhigh"
-              ],
-              "toggle": true
-            }
-          },
-          "compatibility": {
-            "reasoningField": "reasoning_content"
-          },
-          // Sampling parameters recommended by the Qwen3.8-27B model card for
-          // thinking mode (the default), merged into every request. Without
-          // them each backend falls back to its own defaults, which differ
-          // from the card and can cause language mixing and dropped words.
-          "body": {
-            "temperature": 1.0,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0.0,
-            "presence_penalty": 0.0,
-            "repetition_penalty": 1.0
-          },
-          "variants": [
-            {
-              // Thinking-mode effort levels. The model-level body above
-              // carries the card sampling values; the package maps
-              // settings.reasoningEffort to reasoning_effort in the request.
-              "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              }
-            },
-            {
-              "id": "medium",
-              "settings": {
-                "reasoningEffort": "medium"
-              }
-            },
-            {
-              "id": "xhigh",
-              "settings": {
-                "reasoningEffort": "xhigh"
-              }
-            },
-            {
-              // Non-thinking mode (reasoning toggled off): reasoning_effort
-              // "none", which the ARGO server honors (verified: it then
-              // returns reasoning_tokens=0), plus card sampling values,
-              // except presence_penalty. The card suggests 1.5 but warns
-              // that a high value can cause language mixing (English/Chinese
-              // words in French text), so it stays at 0.0. Raise it only if
-              // endless repetition shows up.
-              "id": "none",
-              "settings": {
-                "reasoningEffort": "none"
-              },
-              "body": {
-                "temperature": 0.7,
-                "top_p": 0.8,
-                "top_k": 20,
-                "min_p": 0.0,
-                "presence_penalty": 0.0,
-                "repetition_penalty": 1.0
-              }
-            }
-          ],
-          "limit": {
-            "context": 262144
-          }
-        },
         "qwen-4-35B-a3b": {
           "name": "Qwen 4 35B A3B",
           "capabilities": {
@@ -233,6 +141,114 @@
                 "min_p": 0.0,
                 "presence_penalty": 0.0,
                 "repetition_penalty": 1.0
+              }
+            }
+          ],
+          "limit": {
+            "context": 262144
+          }
+        },
+        // The three models below were added on 2026-12-21 after checking the
+        // ARGO server's /models endpoint. Tool calling and vision were
+        // verified against the server for each of them; context limits come
+        // from the vLLM max_model_len reported in error messages.
+        "Mistral-Small-4-119B-2603": {
+          "name": "Mistral Small 4 119B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          // No reasoning: reasoning_tokens=0 and no reasoning_content field.
+          // Vision quirk: the model claims it cannot see images when given a
+          // 1x1 px image, but correctly identifies a 64x64 solid-color one.
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "gemma-4-E4B-it": {
+          "name": "Gemma 4 E4B",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072
+          }
+        },
+        "Inkling-2-Mini": {
+          "name": "Inkling 2 Mini",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "toggle": false
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "minimal",
+              "settings": {
+                "reasoningEffort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
               }
             }
           ],
