@@ -25,12 +25,6 @@
             ],
             "reasoning": {
               "supported": true,
-              // Levels from the Qwen3.8-27B model card, verified against
-              // the SSPCloud server (LiteLLM -> vLLM): it accepts xhigh
-              // (default), medium and low, and rejects high/minimal/max
-              // with 400. The effort levels are also declared as explicit
-              // variants below because the provider-loader plugin path
-              // does not build variants from capabilities.reasoning.
               "effort": [
                 "low",
                 "medium",
@@ -42,8 +36,6 @@
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
-          // Sampling parameters recommended by the Qwen3.8-27B model card for
-          // thinking mode (the default), merged into every request.
           "body": {
             "temperature": 1.0,
             "top_p": 0.95,
@@ -54,9 +46,6 @@
           },
           "variants": [
             {
-              // Thinking-mode effort levels. The model-level body above
-              // carries the card sampling values; the package maps
-              // settings.reasoningEffort to reasoning_effort in the request.
               "id": "low",
               "settings": {
                 "reasoningEffort": "low"
@@ -75,13 +64,6 @@
               }
             },
             {
-              // Non-thinking mode (reasoning toggled off): reasoning_effort
-              // "none", which the SSPCloud server honors (verified: it then
-              // returns reasoning_tokens=0), plus card sampling values,
-              // except presence_penalty. The card suggests 1.5 but warns
-              // that a high value can cause language mixing (English/Chinese
-              // words in French text), so it stays at 0.0. Raise it only if
-              // endless repetition shows up.
               "id": "none",
               "settings": {
                 "reasoningEffort": "none"
@@ -97,7 +79,7 @@
             }
           ],
           "limit": {
-            "context": 262144
+            "context": 196608
           }
         },
         "gemma4-26b-moe": {
@@ -129,13 +111,6 @@
             ],
             "reasoning": {
               "supported": true,
-              // Levels from the Qwen4-35B-A3B model card, verified against
-              // the SSPCloud server (LiteLLM -> vLLM): it accepts xhigh,
-              // high (default) and low, and rejects medium/minimal/max
-              // with 400 ("expected one of ('xhigh', 'high', 'low', 'off')").
-              // The effort levels are also declared as explicit variants
-              // below because the provider-loader plugin path does not
-              // build variants from capabilities.reasoning.
               "effort": [
                 "low",
                 "high",
@@ -147,10 +122,6 @@
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
-          // Sampling parameters recommended by the Qwen4-35B-A3B model card
-          // for thinking mode (the default), merged into every request.
-          // Without them each backend falls back to its own defaults, which
-          // may differ from the card and can cause language mixing and dropped words.
           "body": {
             "temperature": 1.0,
             "top_p": 0.95,
@@ -161,11 +132,6 @@
           },
           "variants": [
             {
-              // Thinking-mode effort levels. The model-level body above
-              // carries the card sampling values; the package maps
-              // settings.reasoningEffort to reasoning_effort in the request.
-              // No "medium" variant: the SSPCloud backend rejects it for
-              // this model (expected one of 'xhigh', 'high', 'low', 'off').
               "id": "low",
               "settings": {
                 "reasoningEffort": "low"
@@ -184,13 +150,6 @@
               }
             },
             {
-              // Non-thinking mode (reasoning toggled off): reasoning_effort
-              // "none", which the SSPCloud server honors (verified: it then
-              // returns reasoning_tokens=0), plus card sampling values,
-              // except presence_penalty. The card suggests 1.5 but warns
-              // that a high value can cause language mixing (English/Chinese
-              // words in French text), so it stays at 0.0. Raise it only if
-              // endless repetition shows up.
               "id": "none",
               "settings": {
                 "reasoningEffort": "none"
@@ -206,7 +165,7 @@
             }
           ],
           "limit": {
-            "context": 262144
+            "context": 1048576
           }
         },
         "inkling2-mini": {
@@ -222,14 +181,138 @@
             ],
             "reasoning": {
               "supported": true,
+              "effort": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "toggle": false
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "minimal",
+              "settings": {
+                "reasoningEffort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1048576
+          }
+        },
+        // Added on 2026-12-21: new on the SSPCloud server. Verified against
+        // the server: tool calling and vision work, reasoning is supported
+        // with effort levels low, high, xhigh and max (medium, minimal and
+        // off are rejected with 400). Context from the vLLM max_model_len.
+        "deepseek-4-1-flash": {
+          "name": "DeepSeek 4.1 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              // Levels verified against the SSPCloud server (LiteLLM -> vLLM):
+              // it accepts low, high, xhigh and max, and rejects medium,
+              // minimal and off with 400 ("reasoning_effort must be low,
+              // high, xhigh, max, or an integer within [1, 100] in
+              // chat_template_kwargs"). The effort levels change the
+              // reasoning budget (tested: ~170 to ~550 reasoning tokens on
+              // the same prompt). They are declared as explicit variants
+              // below because the provider-loader plugin path does not build
+              // variants from capabilities.reasoning.
+              "effort": [
+                "low",
+                "high",
+                "xhigh",
+                "max"
+              ],
               "toggle": true
             }
           },
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            },
+            {
+              // Non-thinking mode (reasoning toggled off): reasoning_effort
+              // "none", which the SSPCloud server honors (verified: it then
+              // returns reasoning_tokens=0 and writes the reasoning inline in
+              // the content).
+              "id": "none",
+              "settings": {
+                "reasoningEffort": "none"
+              }
+            }
+          ],
           "limit": {
-            "context": 32768
+            "context": 1048576
           }
         }
       }
