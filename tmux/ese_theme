@@ -13,8 +13,8 @@ declare -A theme=(
   [dark,mode]='bg=#4d485c'
   # [dark,cursor]='#f7ba75'
   [dark,blink]='fg=#f7ba75,bg=#333333'
-  [dark,palette1]="#535353 #f24b2c #67b121 #e3bf1a #4e85ce #a868b3 #48dfa9 #b6b0aa"
-  [dark,palette2]="#7e7e7e #f8887b #93d76f #f6e16b #8caada #cfa2ca #a5f2d4 #fcfcfc"
+  [dark,palette1]="#5b5b5b #f24b2c #67b121 #e3bf1a #4e85ce #a868b3 #48dfa9 #b6b0aa"
+  [dark,palette2]="#868686 #f8887b #93d76f #f6e16b #8caada #cfa2ca #a5f2d4 #fcfcfc"
 
   [light,bg]='#ffffff'
   [light,ssh_bg]='#f2f2e2'
