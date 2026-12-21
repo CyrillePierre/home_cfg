@@ -12,6 +12,7 @@
     { "action": "thunderbird_*", "resource": "*", "effect": "deny" },
     { "action": "nextcloud-inrae_*", "resource": "*", "effect": "deny" },
     { "action": "donsetch_*", "resource": "*", "effect": "allow" },
+    { "action": "hal_*", "resource": "*", "effect": "allow" },
 
     { "action": "nextcloud_nc_share_create_public_link", "resource": "*", "effect": "ask" },
     { "action": "webfetch", "resource": "*", "effect": "ask" },
@@ -51,6 +52,14 @@
           "DONSETCH_NO_UPDATE_CHECK": "1"
         },
         "disabled": false
+      },
+
+      // HAL publications (HAL Discovery MCP, https://doc.hal.science/mcp/)
+      "hal": {
+        "type": "remote",
+        "url": "https://api.archives-ouvertes.fr/mcp",
+        "oauth": false,
+        "disabled": true
       }
     }
   },
