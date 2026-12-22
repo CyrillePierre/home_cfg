@@ -16,12 +16,15 @@ make_install_tmux() {
     git clone --recursive --depth 1 https://github.com/tmux/tmux.git
     must_compile=1
   else
-    git -C tmux remote update
+    pushd tmux >/dev/null
+    git remote update
     hash_local="$(git rev-parse @)"
     hash_remote="$(git rev-parse '@{u}')"
     if [[ "${hash_local}" != "${hash_remote}" ]]; then
-      git -C tmux pull -r --autostash
+      git pull -r --autostash
+      must_compile=1
     fi
+    popd >/dev/null
   fi
 
   if [[ "$must_compile" != 1 ]] ; then
@@ -30,7 +33,7 @@ make_install_tmux() {
 
   pushd tmux >/dev/null
   sh autogen.sh
-  ./configure
+  ./configure --enable-images
   make -j14
   sudo make install
 
