@@ -63,6 +63,7 @@ return {
       line_numbers = true,
       mode = 'cursor',
       max_lines = 6,
+      min_window_height = 25,
     },
     event = 'VeryLazy',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
