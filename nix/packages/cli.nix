@@ -7,7 +7,7 @@ with pkgs; [
   jq
   htop
   neovim
-  tmux
+  # tmux
   bitwarden-cli
   lazygit
   socat
