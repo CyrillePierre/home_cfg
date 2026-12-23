@@ -19,7 +19,8 @@
     { "action": "websearch", "resource": "*", "effect": "ask" },
 
     // V1 asked before touching paths outside the project; V2 allows them by default.
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "/tmp/opencode*", "effect": "allow" }
   ],
 
   "mcp": {
