@@ -15,6 +15,7 @@
   sm  = submodule
   co  = checkout
   ss  = status -s
+  sss = substatus
   cm = commit -m
   lfu = ls-files -u
   lo  = log --oneline

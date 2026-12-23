@@ -27,6 +27,7 @@ update_delta() {
 }
 
 install_config gitconfig .gitconfig
+install_config scripts/git-substatus .local/bin/git-substatus
 
 if [[ ! "$CONFIG_ONLY" ]] ; then
   update_delta
