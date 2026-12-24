@@ -13,6 +13,9 @@
     "grouping": "none",
     "verbosity": "high"
   },
+  "tabs": {
+    "mode": "off"
+  },
   "animations": true,
   "mini": {
     "tools": "show",
