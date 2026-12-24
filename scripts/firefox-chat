@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# start firefox with the specified profile or set focus on the currently opened window
+profile='5S3WsLb5.Profil 2'
+
+profile_path="${HOME}/.mozilla/firefox/${profile}"
+pid=$(pgrep -f "${profile}" 2>/dev/null | head -1)
+
+if [[ -n "${pid}" ]]; then
+  local win desk
+  win=$(xdotool search --pid "${pid}" 2>/dev/null | tail -1)
+  [[ -n "${win}" ]] && xdotool windowactivate --sync "${win}" 2>/dev/null
+else
+  exec firefox --profile "${profile_path}"
+fi
