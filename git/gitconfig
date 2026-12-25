@@ -77,18 +77,18 @@
   features = compact
   syntax-theme = kanagawa
   ; syntax-theme = base16
-  minus-style = syntax "#54000e"
-  minus-emph-style = syntax bold "#820016"
-  plus-style = syntax "#00401c"
-  plus-emph-style = syntax bold "#007834"
+  minus-style = syntax "#3f1f21"
+  minus-emph-style = syntax bold "#6d0b11"
+  plus-style = syntax "#21442a"
+  plus-emph-style = syntax bold "#0a6922"
 
 [delta "light"]
   dark = false
   features = compact
   syntax-theme = base16
-  minus-style = syntax "#ffb5a7"
+  minus-style = syntax "#efd1cb"
   minus-emph-style = syntax bold "#ff866d"
-  plus-style = syntax "#b1efa1"
+  plus-style = syntax "#c4e9bb"
   plus-emph-style = syntax bold "#61df41"
 
 [include]
