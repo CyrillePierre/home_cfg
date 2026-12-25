@@ -3,10 +3,10 @@ git status -s
 
 # execute status on each submodules (with color and other useful info)
 git submodule foreach -q '
-  branch=$(git config -f "$toplevel/.gitmodules" --get "submodule.$name.branch")
+  branch=$(git symbolic-ref --short -q HEAD || echo HEAD)
   ahead=0
   behind=0
-  if [ -n "$branch" ] && git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+  if [ "$branch" != HEAD ] && git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
     set -- $(git rev-list --left-right --count "HEAD...origin/$branch")
     ahead=$1
     behind=$2
