@@ -13,83 +13,6 @@
         "apiKey": "{file:~/.secrets/agrotwin_strat_api_key}"
       },
       "models": {
-        "qwen3.8-flash-next-iq3_s": {
-          "name": "Qwen 3.8 Flash Next IQ3_S",
-          "type": "chat",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              // Levels supported by the Qwen3.8-Flash-Next model card:
-              // xhigh (default), medium, low.
-              "effort": [
-                "low",
-                "medium",
-                "xhigh"
-              ],
-              "toggle": true
-            }
-          },
-          "compatibility": {
-            "reasoningField": "reasoning_content"
-          },
-          // Sampling parameters recommended by the Qwen3.8-Flash-Next model
-          // card for thinking mode (the default), merged into every request.
-          // llama.cpp defaults differ from the card, so pinning them here
-          // avoids language mixing and dropped words.
-          "body": {
-            "temperature": 1.0,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0.0,
-            "presence_penalty": 0.0,
-            "repetition_penalty": 1.0
-          },
-          "variants": [
-            {
-              "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              },
-              "body": {
-                "reasoning_budget_tokens": 2048
-              }
-            },
-            {
-              // Non-thinking mode: card values, except presence_penalty (the
-              // card suggests 1.5 but warns it can cause language mixing,
-              // which is what we are fixing here), so it stays at 0.0.
-              "id": "none",
-              "body": {
-                "reasoning_effort": "none",
-                "temperature": 0.7,
-                "top_p": 0.8,
-                "top_k": 20,
-                "min_p": 0.0,
-                "presence_penalty": 0.0,
-                "repetition_penalty": 1.0
-              }
-            },
-            {
-              "id": "budget",
-              "body": {
-                "reasoning_budget_tokens": 4096
-              }
-            }
-          ],
-          "limit": {
-            "context": 262144,
-            "input": 258048,
-            "output": 32768
-          }
-        },
         "qwen4-35b-a3b-ud-iq4_xs": {
           "name": "Qwen 4 35B A3B UD-IQ4_XS",
           "type": "chat",
@@ -152,6 +75,73 @@
                 "min_p": 0.0,
                 "presence_penalty": 0.0,
                 "repetition_penalty": 1.0
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 262144,
+            "input": 258048,
+            "output": 32768
+          }
+        },
+
+        "nemochonk-ultra": {
+          "name": "Mistral 5 Nano 95B-A7B Ultra",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
               }
             },
             {
