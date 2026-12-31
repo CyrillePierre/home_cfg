@@ -49,6 +49,7 @@
 [delta]
   navigate = true
   features = compact
+  true-color = always
 
 [delta "interactive"]
   keep-plus-minus-markers = false
